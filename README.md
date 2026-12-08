@@ -84,13 +84,6 @@ All numbers come from the Ro_Bin Arena, run as a Studio server playtest. Each en
 
 ![Pooling overall](ro_bin-pooling-overall.webp)
 
-- **Synthetic workloads:** Ro_Bin scores 1.18× against 1.62× for ObjectCache, 2.97× for `Instance.new` and 6.59× for `Clone()` + `Destroy()`. Lower is better.
-- **Real game assets** (VFX with up to 135 emitters, a skinned rig): Ro_Bin scores 1.03× against 1.19× for ObjectCache and 5.70× for Clone + Destroy.
-
-![Speedup over Clone + Destroy](ro_bin-vs-clone.webp)
-
-Against `Clone()` + `Destroy()`, Ro_Bin is **5–43× faster**. It also places welded models, multi-part models and unanchored rigs exactly, which ObjectCache does not.
-
 ![Caching vs miss cost](ro_bin-caching-miss-cost.webp)
 
 When a cache miss costs real work, Ro_Bin's policies win because they miss less. At 100 µs per miss (µs is a microsecond, a millionth of a second), TinyLFU takes **21% less time** than a native bounded table.
